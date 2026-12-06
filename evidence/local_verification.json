@@ -1,0 +1,31 @@
+{
+  "captured_at": "2026-12-06T16:25:33.334004+00:00",
+  "python": "3.14.0",
+  "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+  "starter_files_unchanged": {
+    "case_requirements.json": true,
+    "pyproject.toml": true,
+    "sample_code/average.py": true,
+    "sample_code/calculator.py": true,
+    "sample_code/task_counter.py": true,
+    "tests/test_average.py": true,
+    "tests/test_calculator.py": true,
+    "tests/test_task_counter.py": true,
+    "tools.py": true
+  },
+  "baseline_statuses": {
+    "calculator": "failed",
+    "task_counter": "passed",
+    "average": "failed"
+  },
+  "application_test_exit_code": 0,
+  "application_test_command": "python -m pytest -q evaluation_tests --tb=short --junitxml=evidence/application_tests.xml",
+  "scope": "Local integration and UI tests with explicit model test doubles; no live Gemini or DeepSeek request.",
+  "pending": [
+    "Public deployment and signed-out check",
+    "Classmate feedback",
+    "Student attribution and final report",
+    "Team-recorded backup video"
+  ],
+  "local_checks_passed": true
+}

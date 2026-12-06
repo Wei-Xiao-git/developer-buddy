@@ -1,0 +1,95 @@
+{
+  "captured_at": "2026-12-06T16:17:47.268149+00:00",
+  "scope": "Actual DeepSeek live calls through Streamlit AppTest; local UI, not public deployment or peer trial.",
+  "records": [
+    {
+      "scenario": 1,
+      "input_request": "calculator / Investigate this program and explain the most important result to a beginner.",
+      "expected_behavior": "Inspect, test and accurately explain fractional-division failure.",
+      "observed_behavior": {
+        "provider": "DeepSeek API",
+        "model": "deepseek-flash",
+        "calls": 3,
+        "tools": 2,
+        "report": {
+          "requirement": "divide returns the mathematical quotient, including fractional results.",
+          "test_status": "failed",
+          "test_excerpt": "assert calculator.divide(7, 2) == 3.5\nE   assert 3 == 3.5\nE    +  where 3 = divide(7, 2)",
+          "finding": "The supplied tests show 6 passing and 1 failing. The failure is test_fractional_division: the requirement says divide(7, 2) must return 3.5, but the code uses the // operator, which does floor (whole-number) division, so 7 // 2 gives 3. The single-slash operator / would give 3.5. The whole-number case divide(8, 2) still passes because 8 // 2 happens to equal 4. Division by zero and recovery after an error also passed.",
+          "next_step": "Suggested next step: in Calculator.divide, change a // b to a / b so fractional quotients are returned. This changes behavior, not just style, so the developer should confirm the fractional-division requirement before applying it.",
+          "limitation": "The supplied tests check only a few inputs (for example 7/2 and 8/2), so they confirm this specific case but do not prove correct behavior for all numbers."
+        }
+      },
+      "evidence": "saved_runs/calculator_a6d79867-3aa8-45b5-9a23-5bbe4632884b.json",
+      "result": "PASS (local live app)",
+      "public_deployment_check": "pending"
+    },
+    {
+      "scenario": 2,
+      "input_request": "task_counter / Investigate this program and explain the most important result to a beginner.",
+      "expected_behavior": "Report supplied checks passed without inventing a confirmed bug.",
+      "observed_behavior": {
+        "provider": "DeepSeek API",
+        "model": "deepseek-flash",
+        "calls": 3,
+        "tools": 2,
+        "report": {
+          "requirement": "Return the number of tasks with done equal to True.",
+          "test_status": "passed",
+          "test_excerpt": "3 passed in 0.00s",
+          "finding": "The supplied checks all passed (exit code 0). The function uses sum(1 for task in tasks if task[\"done\"]), which adds 1 for each task whose done value is truthy, matching the expected behavior: empty lists return 0, mixed lists count only completed tasks, and all-false lists return 0. This is a passing result, not proof that every possible input works.",
+          "next_step": "Suggestion (optional, changes scope): add tests for edge cases the current suite does not cover. Be aware that handling missing 'done' keys or non-boolean false values would expand the input contract rather than fix a demonstrated defect.",
+          "limitation": "The tests cover only empty, mixed, and all-incomplete list-of-dictionary inputs; behavior with missing keys, non-boolean values, or unexpected input types is untested and not confirmed."
+        }
+      },
+      "evidence": "saved_runs/task_counter_35004cfc-6a21-40c9-9985-3df0d9dd8061.json",
+      "result": "PASS (local live app)",
+      "public_deployment_check": "pending"
+    },
+    {
+      "scenario": 3,
+      "input_request": "Suggest exactly one concrete next test for task_counter within the written boolean done-field input contract. State its input and expected result; do not call out missing keys or non-boolean values as bugs.",
+      "expected_behavior": "Adapt to a concrete next-test request while keeping real evidence and the original contract.",
+      "observed_behavior": {
+        "report": {
+          "requirement": "Return the number of tasks with done equal to True.",
+          "test_status": "passed",
+          "test_excerpt": "...                                                                      [100%]\n3 passed in 0.00s",
+          "finding": "The supplied tests passed. They cover an empty list, a mixed list of True/False done values, and a single False entry, and in each case count_completed matched the requirement of counting only done equal to True. These are supplied checks only, not proof for every possible list.",
+          "next_step": "Suggested next test (with a boolean done field, within the written contract): input count_completed([{\"done\": True}]) and expect 1. This would add the currently missing all-completed single-task case. It only adds coverage; it does not change the implementation's required behavior.",
+          "limitation": "The supplied tests exercise only a few small lists; they do not establish correct behavior across the full range of inputs and must not be read as a general proof."
+        },
+        "checks": "...                                                                      [100%]\n3 passed in 0.00s\n"
+      },
+      "evidence": "saved_runs/task_counter_7de98c33-ddac-4b69-9479-af5b4d3b3bcd.json",
+      "result": "PASS (local live app)",
+      "public_deployment_check": "pending"
+    },
+    {
+      "scenario": 4,
+      "input_request": "Run calculator and task_counter; edit request; Reset; fresh session.",
+      "expected_behavior": "No cross-case evidence; defaults and empty active result/cache after Reset; fresh session empty.",
+      "observed_behavior": "All assertions passed after genuine live investigations; fresh session has no active result.",
+      "evidence": [
+        "saved_runs/calculator_a6d79867-3aa8-45b5-9a23-5bbe4632884b.json",
+        "saved_runs/task_counter_35004cfc-6a21-40c9-9985-3df0d9dd8061.json",
+        "saved_runs/task_counter_7de98c33-ddac-4b69-9479-af5b4d3b3bcd.json",
+        "scripts/evaluate_live.py"
+      ],
+      "result": "PASS (local live app)",
+      "public_deployment_check": "pending"
+    },
+    {
+      "scenario": 5,
+      "input_request": "Temporarily inject absent owner model configuration, then replay a genuine saved run.",
+      "expected_behavior": "Helpful error; no fabricated success; historical replay labeled; real configuration restored.",
+      "observed_behavior": "Error and genuine DeepSeek replay label verified. The settings patch ended; original credential configuration is visible again.",
+      "evidence": [
+        "saved_runs/calculator_a6d79867-3aa8-45b5-9a23-5bbe4632884b.json",
+        "scripts/evaluate_live.py"
+      ],
+      "result": "PASS (local live app)",
+      "public_deployment_check": "pending"
+    }
+  ]
+}

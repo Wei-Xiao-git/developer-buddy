@@ -1,0 +1,90 @@
+{
+  "notice": "SCRIPTED TEST DOUBLE WITH REAL TOOLS. Not a live LLM run; not submission replay evidence.",
+  "run": {
+    "schema_version": 1,
+    "run_id": "0f7004d1-a1ab-4c63-8c34-03d27a7d4094",
+    "mode": "live",
+    "created_at": "2026-12-06T16:25:28.304794+00:00",
+    "case_id": "calculator",
+    "task": "Explain the most important result to a beginner.",
+    "provider": "Scripted test double \u2014 not a live LLM",
+    "model": "test-double",
+    "sdk_version": "not-applicable",
+    "model_calls": 3,
+    "tool_executions": 2,
+    "trace": [
+      {
+        "action": "inspect_case",
+        "reason": "Test harness requests actual evidence.",
+        "observation": {
+          "case_id": "calculator",
+          "requirements": [
+            "add, subtract, and multiply return the normal mathematical result.",
+            "divide returns the mathematical quotient, including fractional results.",
+            "divide(7, 2) must return 3.5; divide(8, 2) must return 4.",
+            "Division by zero raises CalculationError.",
+            "An invalid operation must not prevent the next valid operation from working."
+          ],
+          "source_code": "class CalculationError(ValueError):\n    pass\n\n\nclass Calculator:\n    def add(self, a, b):\n        return a + b\n\n    def subtract(self, a, b):\n        return a - b\n\n    def multiply(self, a, b):\n        return a * b\n\n    def divide(self, a, b):\n        if b == 0:\n            raise CalculationError(\"Cannot divide by zero\")\n        return a // b\n",
+          "test_code": "import pytest\nfrom sample_code.calculator import Calculator, CalculationError\n\n\ndef test_addition():\n    # Arrange: choose the input values and the expected result.\n    calculator = Calculator()\n    # Act: call the operation.\n    actual = calculator.add(2, 3)\n    # Assert: compare the actual result with the requirement.\n    assert actual == 5\n\n\ndef test_negative_subtraction():\n    calculator = Calculator()\n    assert calculator.subtract(2, 5) == -3\n\n\ndef test_negative_multiplication():\n    calculator = Calculator()\n    assert calculator.multiply(-3, 4) == -12\n\n\ndef test_whole_number_division():\n    calculator = Calculator()\n    assert calculator.divide(8, 2) == 4\n\n\ndef test_fractional_division():\n    calculator = Calculator()\n    assert calculator.divide(7, 2) == 3.5\n\n\ndef test_division_by_zero():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n\n\ndef test_valid_operation_after_error():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n    assert calculator.add(2, 3) == 5\n"
+        },
+        "next": "run_checks"
+      },
+      {
+        "action": "run_checks",
+        "reason": "Test harness requests actual evidence.",
+        "observation": {
+          "case_id": "calculator",
+          "status": "not_passed",
+          "exit_code": 1,
+          "command": "python -m pytest -q tests/test_calculator.py --tb=short",
+          "output": "....F..                                                                  [100%]\n=================================== FAILURES ===================================\n___________________________ test_fractional_division ___________________________\ntests/test_calculator.py:31: in test_fractional_division\n    assert calculator.divide(7, 2) == 3.5\nE   assert 3 == 3.5\nE    +  where 3 = divide(7, 2)\nE    +    where divide = <sample_code.calculator.Calculator object at 0x102599810>.divide\n=========================== short test summary info ============================\nFAILED tests/test_calculator.py::test_fractional_division - assert 3 == 3.5\n1 failed, 6 passed in 0.01s\n"
+        },
+        "next": "final"
+      },
+      {
+        "action": "final",
+        "reason": "Test-double conclusion changes with the returned check status.",
+        "observation": {
+          "requirement": "add, subtract, and multiply return the normal mathematical result.",
+          "test_status": "failed",
+          "test_excerpt": "1 failed, 6 passed in 0.01s",
+          "finding": "An actual supplied test failed; see the exact assertion in the observation. A test compares an actual result with the required result.",
+          "next_step": "One suggested next test: check a longer valid input within the written contract.",
+          "limitation": "This scripted harness verifies plumbing, not real LLM reasoning or language quality."
+        },
+        "next": "Review evidence and suggested next step."
+      }
+    ],
+    "model_responses": [],
+    "inspection": {
+      "case_id": "calculator",
+      "requirements": [
+        "add, subtract, and multiply return the normal mathematical result.",
+        "divide returns the mathematical quotient, including fractional results.",
+        "divide(7, 2) must return 3.5; divide(8, 2) must return 4.",
+        "Division by zero raises CalculationError.",
+        "An invalid operation must not prevent the next valid operation from working."
+      ],
+      "source_code": "class CalculationError(ValueError):\n    pass\n\n\nclass Calculator:\n    def add(self, a, b):\n        return a + b\n\n    def subtract(self, a, b):\n        return a - b\n\n    def multiply(self, a, b):\n        return a * b\n\n    def divide(self, a, b):\n        if b == 0:\n            raise CalculationError(\"Cannot divide by zero\")\n        return a // b\n",
+      "test_code": "import pytest\nfrom sample_code.calculator import Calculator, CalculationError\n\n\ndef test_addition():\n    # Arrange: choose the input values and the expected result.\n    calculator = Calculator()\n    # Act: call the operation.\n    actual = calculator.add(2, 3)\n    # Assert: compare the actual result with the requirement.\n    assert actual == 5\n\n\ndef test_negative_subtraction():\n    calculator = Calculator()\n    assert calculator.subtract(2, 5) == -3\n\n\ndef test_negative_multiplication():\n    calculator = Calculator()\n    assert calculator.multiply(-3, 4) == -12\n\n\ndef test_whole_number_division():\n    calculator = Calculator()\n    assert calculator.divide(8, 2) == 4\n\n\ndef test_fractional_division():\n    calculator = Calculator()\n    assert calculator.divide(7, 2) == 3.5\n\n\ndef test_division_by_zero():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n\n\ndef test_valid_operation_after_error():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n    assert calculator.add(2, 3) == 5\n"
+    },
+    "checks": {
+      "case_id": "calculator",
+      "status": "not_passed",
+      "exit_code": 1,
+      "command": "python -m pytest -q tests/test_calculator.py --tb=short",
+      "output": "....F..                                                                  [100%]\n=================================== FAILURES ===================================\n___________________________ test_fractional_division ___________________________\ntests/test_calculator.py:31: in test_fractional_division\n    assert calculator.divide(7, 2) == 3.5\nE   assert 3 == 3.5\nE    +  where 3 = divide(7, 2)\nE    +    where divide = <sample_code.calculator.Calculator object at 0x102599810>.divide\n=========================== short test summary info ============================\nFAILED tests/test_calculator.py::test_fractional_division - assert 3 == 3.5\n1 failed, 6 passed in 0.01s\n"
+    },
+    "report": {
+      "requirement": "add, subtract, and multiply return the normal mathematical result.",
+      "test_status": "failed",
+      "test_excerpt": "1 failed, 6 passed in 0.01s",
+      "finding": "An actual supplied test failed; see the exact assertion in the observation. A test compares an actual result with the required result.",
+      "next_step": "One suggested next test: check a longer valid input within the written contract.",
+      "limitation": "This scripted harness verifies plumbing, not real LLM reasoning or language quality."
+    },
+    "status": "complete",
+    "error": null
+  }
+}
